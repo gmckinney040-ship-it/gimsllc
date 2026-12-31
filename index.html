@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f1">
+  <meta name="description" content="GIMS LLC builds modern websites, apps, tools, and technology solutions that help businesses move forward and close gaps in the market.">
+  <title>GIMS LLC — Technology that moves you forward</title>
+  <link rel="icon" type="image/svg+xml" href="mark.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --paper: #f5f6f1;
+      --white: #fff;
+      --ink: #18211e;
+      --muted: #67716b;
+      --line: #dfe4dc;
+      --green: #c7f36b;
+      --green-dark: #244b2e;
+      --dark: #1b2621;
+      --mono: "DM Mono", monospace;
+      --sans: "Manrope", sans-serif;
+      --max: 1160px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
+    .topbar { position: sticky; z-index: 10; top: 0; border-bottom: 1px solid rgba(24,33,30,.08); background: rgba(245,246,241,.92); backdrop-filter: blur(16px); }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; text-decoration: none; font-weight: 800; font-size: 17px; letter-spacing: -.06em; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; background: var(--green); border-radius: 10px; color: var(--ink); font-size: 14px; letter-spacing: -.08em; }
+    .nav-links { display: flex; align-items: center; gap: 34px; }
+    .nav-links a { text-decoration: none; font-size: 13px; font-weight: 700; color: #49534d; transition: color .2s; }
+    .nav-links a:hover { color: var(--green-dark); }
+    .nav-links .nav-cta { padding: 12px 17px; color: var(--white); background: var(--ink); border-radius: 999px; }
+    .nav-links .nav-cta:hover { background: var(--green-dark); color: var(--white); }
+    .menu-toggle { display: none; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+    .hero { padding: 82px 0 92px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.03fr .97fr; align-items: center; gap: 70px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--green-dark); font: 500 11px var(--mono); letter-spacing: .11em; text-transform: uppercase; }
+    .eyebrow::before { content: ""; width: 23px; height: 1px; background: currentColor; }
+    h1 { max-width: 650px; margin: 22px 0 20px; font-size: clamp(48px, 6.2vw, 78px); line-height: .99; letter-spacing: -.075em; font-weight: 700; }
+    h1 .highlight { position: relative; z-index: 0; white-space: nowrap; }
+    h1 .highlight::after { content: ""; position: absolute; z-index: -1; left: 0; bottom: 3px; width: 100%; height: 18px; background: var(--green); transform: rotate(-1deg); }
+    .hero-copy { max-width: 490px; color: var(--muted); font-size: 16px; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 17px; margin-top: 30px; }
+    .button { min-height: 50px; padding: 0 21px; display: inline-flex; align-items: center; justify-content: center; gap: 13px; border-radius: 999px; text-decoration: none; font-size: 13px; font-weight: 800; transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .button-dark { background: var(--ink); color: var(--white); }
+    .button-dark:hover { background: var(--green-dark); }
+    .button-text { padding-inline: 4px; color: var(--ink); }
+    .arrow { font-size: 17px; line-height: 1; }
+    .hero-note { margin-top: 36px; display: flex; align-items: center; gap: 11px; color: #778078; font: 11px var(--mono); letter-spacing: .02em; }
+    .note-dot { width: 7px; height: 7px; border-radius: 50%; background: #79a949; box-shadow: 0 0 0 4px rgba(121,169,73,.13); }
+    .hero-art { min-height: 430px; position: relative; display: grid; place-items: center; }
+    .art-orbit { position: absolute; width: 410px; height: 410px; border: 1px solid #dfe4dc; border-radius: 50%; }
+    .art-orbit::before, .art-orbit::after { content: ""; position: absolute; border: 1px solid #e4e8e1; border-radius: 50%; }
+    .art-orbit::before { inset: 35px; }
+    .art-orbit::after { inset: 72px; }
+    .orbit-label { position: absolute; top: 13px; right: 53px; color: #8a948d; font: 10px var(--mono); letter-spacing: .13em; }
+    .orbit-dot { position: absolute; width: 9px; height: 9px; background: #9bcf53; border-radius: 50%; }
+    .orbit-dot.one { top: 49px; left: 81px; }
+    .orbit-dot.two { right: 44px; bottom: 95px; width: 6px; height: 6px; background: #b2aaa0; }
+    .product-card { position: relative; z-index: 1; width: min(100%, 365px); padding: 20px; background: var(--dark); color: white; border-radius: 19px; box-shadow: 0 30px 70px rgba(34,50,40,.18); transform: rotate(2deg); }
+    .card-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 17px; border-bottom: 1px solid rgba(255,255,255,.12); }
+    .card-brand { display: flex; align-items: center; gap: 9px; font-size: 12px; font-weight: 800; letter-spacing: -.03em; }
+    .mini-mark { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; background: var(--green); color: var(--ink); font-size: 10px; }
+    .card-status { color: #c2f179; font: 9px var(--mono); letter-spacing: .05em; }
+    .card-status::before { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 6px 1px 0; border-radius: 50%; background: currentColor; }
+    .card-label { margin: 22px 0 5px; color: #aab6ad; font: 9px var(--mono); letter-spacing: .14em; text-transform: uppercase; }
+    .card-title { margin: 0; font-size: 22px; line-height: 1.3; letter-spacing: -.06em; }
+    .chart { height: 148px; margin-top: 22px; padding: 12px 9px 0; position: relative; overflow: hidden; border-radius: 10px; background: #25332b; }
+    .chart-grid { position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, transparent 0 35px, rgba(255,255,255,.07) 36px 37px); }
+    .chart svg { position: absolute; inset: 10px 0 0; width: 100%; height: 138px; overflow: visible; }
+    .chart-caption { display: flex; justify-content: space-between; margin-top: 13px; color: #aab6ad; font: 9px var(--mono); }
+    .card-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.12); }
+    .metric-label { color: #aab6ad; font: 9px var(--mono); }
+    .metric-value { margin-top: 4px; font-size: 18px; font-weight: 700; letter-spacing: -.05em; }
+    .metric-badge { padding: 7px 9px; border-radius: 999px; color: var(--green); background: rgba(199,243,107,.1); font: 9px var(--mono); }
+    .float-tag { position: absolute; z-index: 2; padding: 11px 14px; display: flex; align-items: center; gap: 8px; border: 1px solid rgba(24,33,30,.08); border-radius: 12px; background: var(--white); box-shadow: 0 13px 30px rgba(35,48,39,.08); font-size: 10px; font-weight: 800; }
+    .float-tag span { color: var(--green-dark); font: 10px var(--mono); }
+    .float-tag.tag-one { top: 42px; right: 0; transform: rotate(3deg); }
+    .float-tag.tag-two { bottom: 47px; left: 0; transform: rotate(-3deg); }
+    .section { padding: 104px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 36px; margin-bottom: 43px; }
+    .section-head h2 { max-width: 540px; margin: 13px 0 0; font-size: clamp(34px, 4vw, 49px); line-height: 1.08; letter-spacing: -.07em; }
+    .section-head p { max-width: 340px; margin: 0 0 3px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .services { background: var(--white); }
+    .service-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 13px; }
+    .service-card { min-height: 250px; padding: 23px 21px; border: 1px solid var(--line); border-radius: 14px; transition: transform .2s, border-color .2s, box-shadow .2s; }
+    .service-card:hover { transform: translateY(-4px); border-color: #b7ce9d; box-shadow: 0 14px 28px rgba(24,33,30,.05); }
+    .service-icon { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 11px; background: #eff4e8; color: var(--green-dark); font-size: 16px; }
+    .service-num { float: right; color: #a5ada7; font: 10px var(--mono); }
+    .service-card h3 { margin: 28px 0 9px; font-size: 16px; letter-spacing: -.04em; }
+    .service-card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .approach { background: var(--paper); }
+    .approach-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 95px; align-items: start; }
+    .approach-intro h2 { margin: 14px 0 18px; font-size: clamp(35px, 4vw, 50px); line-height: 1.08; letter-spacing: -.07em; }
+    .approach-intro p { max-width: 380px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .steps { border-top: 1px solid var(--line); }
+    .step { display: grid; grid-template-columns: 50px 1fr; gap: 18px; padding: 22px 0; border-bottom: 1px solid var(--line); }
+    .step-num { color: #839077; font: 11px var(--mono); padding-top: 4px; }
+    .step h3 { margin: 0 0 7px; font-size: 15px; letter-spacing: -.04em; }
+    .step p { max-width: 450px; margin: 0; color: var(--muted); font-size: 12px; line-height: 1.8; }
+    .statement { padding: 78px 0; background: var(--green); }
+    .statement-inner { display: flex; justify-content: space-between; align-items: center; gap: 38px; }
+    .statement h2 { max-width: 720px; margin: 0; font-size: clamp(32px, 5vw, 59px); line-height: 1.06; letter-spacing: -.07em; }
+    .statement p { max-width: 280px; margin: 14px 0 0; color: #405b37; font-size: 13px; line-height: 1.7; }
+    .statement .button { flex: 0 0 auto; background: var(--ink); }
+    .statement .button:hover { background: #314b35; }
+    .contact { padding: 95px 0 90px; background: var(--dark); color: white; }
+    .contact-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 50px; align-items: end; }
+    .contact .eyebrow { color: var(--green); }
+    .contact h2 { max-width: 650px; margin: 17px 0 14px; font-size: clamp(42px, 6vw, 70px); line-height: .99; letter-spacing: -.08em; }
+    .contact-copy { max-width: 435px; color: #b2bdb4; font-size: 14px; line-height: 1.8; }
+    .contact-box { padding: 25px; border: 1px solid rgba(255,255,255,.14); border-radius: 15px; background: rgba(255,255,255,.04); }
+    .contact-box .label { color: #aab6ad; font: 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+    .email { display: inline-block; margin: 9px 0 19px; color: var(--green); font-size: clamp(16px, 2vw, 21px); font-weight: 700; text-decoration: none; letter-spacing: -.04em; overflow-wrap: anywhere; }
+    .email:hover { text-decoration: underline; text-underline-offset: 5px; }
+    .contact-box .button { width: 100%; background: var(--green); color: var(--ink); }
+    .contact-box .button:hover { background: #d7f995; }
+    footer { padding: 20px 0; background: #15201a; color: #99a49c; }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; font: 10px var(--mono); }
+    .footer-brand { color: white; font: 800 13px var(--sans); letter-spacing: -.05em; }
+    .footer-note { display: flex; align-items: center; gap: 7px; }
+    .footer-note::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
+    @media (max-width: 900px) {
+      .hero-grid { gap: 25px; }
+      .hero-art { min-height: 380px; }
+      .art-orbit { width: 350px; height: 350px; }
+      .product-card { width: 320px; }
+      .service-grid { grid-template-columns: repeat(2, 1fr); }
+      .approach-grid { gap: 45px; }
+    }
+    @media (max-width: 680px) {
+      .wrap { width: min(var(--max), calc(100% - 36px)); }
+      .nav { min-height: 66px; }
+      .menu-toggle { display: block; }
+      .nav-links { position: absolute; top: 65px; left: 0; right: 0; display: none; align-items: stretch; gap: 0; padding: 10px 18px 18px; border-bottom: 1px solid var(--line); background: var(--paper); }
+      .nav-links.open { display: flex; flex-direction: column; }
+      .nav-links a { padding: 13px 8px; }
+      .nav-links .nav-cta { margin-top: 7px; text-align: center; }
+      .hero { padding: 54px 0 65px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 17px; }
+      h1 { max-width: 510px; font-size: clamp(47px, 13vw, 70px); }
+      .hero-copy { font-size: 14px; }
+      .hero-art { min-height: 345px; margin-top: 4px; }
+      .art-orbit { width: 320px; height: 320px; max-width: 96vw; max-height: 96vw; }
+      .product-card { width: min(320px, 88%); }
+      .float-tag.tag-one { right: -3px; top: 20px; }
+      .float-tag.tag-two { left: -2px; bottom: 24px; }
+      .section { padding: 72px 0; }
+      .section-head { display: block; margin-bottom: 28px; }
+      .section-head p { margin-top: 15px; }
+      .service-grid { gap: 10px; }
+      .service-card { min-height: 235px; padding: 17px 15px; }
+      .service-card h3 { margin-top: 24px; }
+      .approach-grid { grid-template-columns: 1fr; gap: 32px; }
+      .statement { padding: 58px 0; }
+      .statement-inner { align-items: flex-start; flex-direction: column; gap: 24px; }
+      .contact { padding: 72px 0; }
+      .contact-grid { grid-template-columns: 1fr; gap: 28px; }
+      .contact-box { padding: 20px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="GIMS LLC home"><span class="brand-mark" aria-hidden="true">G.</span><span>GIMS LLC</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <div class="nav-links" id="nav-links">
+        <a href="#services">What we do</a>
+        <a href="#approach">How we work</a>
+        <a class="nav-cta" href="#contact">Let's talk <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+  <main id="top">
+    <section class="hero">
+      <div class="hero-grid wrap">
+        <div>
+          <div class="eyebrow">Built for what’s next</div>
+          <h1>Make the next<br>move <span class="highlight">digital.</span></h1>
+          <p class="hero-copy">GIMS LLC builds modern websites, apps, tools, and technology solutions that help businesses move forward—and close the gaps others miss.</p>
+          <div class="hero-actions">
+            <a class="button button-dark" href="#contact">Let's build what's next <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="button button-text" href="#services">Explore our capabilities <span class="arrow" aria-hidden="true">↓</span></a>
+          </div>
+          <div class="hero-note"><span class="note-dot" aria-hidden="true"></span>Ideas into useful technology</div>
+        </div>
+        <div class="hero-art" aria-label="Illustration of a digital product dashboard">
+          <div class="art-orbit" aria-hidden="true"><span class="orbit-label">GIMS / DIGITAL SYSTEMS</span><i class="orbit-dot one"></i><i class="orbit-dot two"></i></div>
+          <div class="float-tag tag-one"><span>01</span> Find the opportunity</div>
+          <div class="float-tag tag-two"><span>02</span> Build a better way</div>
+          <div class="product-card">
+            <div class="card-top"><div class="card-brand"><span class="mini-mark">G.</span> GIMS / WORKSPACE</div><div class="card-status">IN PROGRESS</div></div>
+            <div class="card-label">A clearer path forward</div>
+            <h2 class="card-title">Turn a market gap<br>into your next advantage.</h2>
+            <div class="chart" aria-hidden="true"><div class="chart-grid"></div><svg viewBox="0 0 330 138" preserveAspectRatio="none"><defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#c7f36b" stop-opacity=".27"/><stop offset="1" stop-color="#c7f36b" stop-opacity="0"/></linearGradient></defs><path d="M0 113 C25 102 30 108 53 91 S88 97 111 77 S145 89 168 61 S207 79 229 48 S267 55 286 28 S314 31 330 13 V138 H0Z" fill="url(#area)"/><path d="M0 113 C25 102 30 108 53 91 S88 97 111 77 S145 89 168 61 S207 79 229 48 S267 55 286 28 S314 31 330 13" fill="none" stroke="#c7f36b" stroke-width="2.5"/><circle cx="286" cy="28" r="4" fill="#1b2621" stroke="#c7f36b" stroke-width="2"/></svg></div>
+            <div class="chart-caption"><span>IDEA</span><span>BUILD</span><span>GROW</span></div>
+            <div class="card-bottom"><div><div class="metric-label">THE FOCUS</div><div class="metric-value">Real-world impact</div></div><div class="metric-badge">MADE TO MOVE ↗</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section services" id="services">
+      <div class="wrap">
+        <div class="section-head">
+          <div><div class="eyebrow">What we do</div><h2>Technology with a job to do.</h2></div>
+          <p>From a first online presence to a smarter digital product, we shape solutions around real needs—not technology for technology’s sake.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card"><span class="service-num">01 / WEB</span><div class="service-icon" aria-hidden="true">↗</div><h3>Websites</h3><p>Clear, compelling websites that introduce your business and make it easier for customers to take the next step.</p></article>
+          <article class="service-card"><span class="service-num">02 / APP</span><div class="service-icon" aria-hidden="true">▧</div><h3>Apps</h3><p>Useful digital experiences that bring services, people, and information together in one place.</p></article>
+          <article class="service-card"><span class="service-num">03 / TOOLS</span><div class="service-icon" aria-hidden="true">⌘</div><h3>Tools</h3><p>Practical tools that simplify everyday work, remove friction, and help teams get more done.</p></article>
+          <article class="service-card"><span class="service-num">04 / IDEAS</span><div class="service-icon" aria-hidden="true">✳</div><h3>Digital solutions</h3><p>Thoughtful technology solutions designed around opportunities in your business or your market.</p></article>
+        </div>
+      </div>
+    </section>
+    <section class="section approach" id="approach">
+      <div class="approach-grid wrap">
+        <div class="approach-intro"><div class="eyebrow">How we work</div><h2>Start with the gap.<br>Build what fits.</h2><p>Good technology starts with listening. We get clear on the problem, find the opportunity, and turn it into a practical next step.</p></div>
+        <div class="steps">
+          <article class="step"><div class="step-num">01</div><div><h3>Understand the opportunity</h3><p>We talk through your goals, your audience, and the friction you want to remove.</p></div></article>
+          <article class="step"><div class="step-num">02</div><div><h3>Shape the right solution</h3><p>We define a focused direction for a website, app, tool, or other digital solution.</p></div></article>
+          <article class="step"><div class="step-num">03</div><div><h3>Build for real use</h3><p>We turn the plan into a useful experience designed to work for the people who need it.</p></div></article>
+        </div>
+      </div>
+    </section>
+    <section class="statement">
+      <div class="statement-inner wrap">
+        <div><h2>The next big idea might be the gap everyone else missed.</h2><p>Let’s explore what technology could make possible for your business.</p></div>
+        <a class="button" href="#contact">Bring us your idea <span class="arrow" aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="contact" id="contact">
+      <div class="contact-grid wrap">
+        <div><div class="eyebrow">Start a conversation</div><h2>What are you ready to make possible?</h2><p class="contact-copy">Tell us about the idea, challenge, or market gap you have in mind. We’d love to hear what you’re working on.</p></div>
+        <div class="contact-box"><div class="label">Email GIMS LLC</div><a class="email" href="mailto:gmckinney040@gmail.com?subject=Let's%20talk%20about%20a%20digital%20solution">gmckinney040@gmail.com</a><a class="button" href="mailto:gmckinney040@gmail.com?subject=Let's%20talk%20about%20a%20digital%20solution">Start a project conversation <span class="arrow" aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="footer-inner wrap"><span class="footer-brand">GIMS LLC</span><span>Modern ideas. Useful technology.</span><span>© <span id="year">2026</span> GIMS LLC</span></div></footer>
+  <script>
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    menuToggle.addEventListener('click', () => {
+      const isOpen = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!isOpen));
+      navLinks.classList.toggle('open', !isOpen);
+    });
+    navLinks.addEventListener('click', (event) => {
+      if (event.target.closest('a')) {
+        menuToggle.setAttribute('aria-expanded', 'false');
+        navLinks.classList.remove('open');
+      }
+    });
+    document.querySelector('#year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
