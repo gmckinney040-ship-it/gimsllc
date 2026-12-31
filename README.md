@@ -4,8 +4,8 @@ A lightweight, responsive landing page for GIMS LLC, built with plain HTML, CSS,
 
 ## Free hosting
 
-The site is deployed to GitHub Pages at <https://gmckinney040-ship-it.github.io/gimsllc/>. Every push to `main` triggers the workflow in `.github/workflows/pages.yml`.
+The site is designed for free hosting at <https://gmckinney040-ship-it.github.io/gimsllc/>. To enable publishing, open the repository's **Settings → Pages** and choose **GitHub Actions** as the build and deployment source. Then run the `Deploy website to GitHub Pages` workflow from the **Actions** tab. Every push to `main` will deploy updates.
 
 ## Updating the site
 
-Edit `index.html` to update the website copy, design, or contact email. The site has no build step or third-party runtime dependencies. GitHub Pages publishes the static files automatically after changes are pushed to `main`.
+Edit `index.html` to update the website copy, design, or contact email. The site has no build step or third-party runtime dependencies.
